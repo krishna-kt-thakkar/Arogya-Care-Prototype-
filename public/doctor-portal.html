@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AarogyaCare — Direct Doctor Booking &amp; Checkout</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+    .dark body {
+      background: linear-gradient(135deg, #090d16 0%, #0f172a 100%);
+    }
+    html:not(.dark) body {
+      background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+    }
+    @media print {
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen text-slate-900 dark:text-slate-100 antialiased transition-colors duration-300">
+
+  <!-- Header -->
+  <header class="no-print sticky top-0 z-40 border-b border-slate-200 dark:border-white/10 bg-white/85 dark:bg-slate-900/85 backdrop-blur-xl">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <a href="/dashboard" class="p-2 rounded-xl bg-slate-100 dark:bg-white/5 hover:bg-slate-200 dark:hover:bg-white/10 border border-slate-200 dark:border-white/10 text-slate-600 dark:text-slate-300 transition-colors" title="Back to Dashboard">
+          <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+          </svg>
+        </a>
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 to-cyan-500 flex items-center justify-center shadow-md">
+            <svg class="h-5 w-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+            </svg>
+          </div>
+          <div>
+            <span class="font-extrabold text-base tracking-tight text-slate-900 dark:text-white">AarogyaCare</span>
+            <span class="ml-2 hidden sm:inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 border border-indigo-500/25">Direct Checkout</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <span class="hidden md:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-600 dark:text-emerald-400 text-xs font-semibold">
+          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          Instant Slot Confirmation
+        </span>
+        <button onclick="toggleTheme()" class="p-2.5 rounded-xl bg-slate-100 dark:bg-white/5 hover:bg-slate-200 dark:hover:bg-white/10 border border-slate-200 dark:border-white/10 text-slate-600 dark:text-slate-300 transition-colors" title="Toggle Theme">
+          <svg id="themeIcon" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Checkout View -->
+  <main id="bookingView" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div class="mb-7">
+      <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">Book Specialist &amp; Direct Checkout</h1>
+      <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">Select a verified doctor, pick your time slot, and complete payment in seconds.</p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
+      <!-- Left Column: Doctor, Slot, Patient Info -->
+      <div class="lg:col-span-7 space-y-6">
+
+        <!-- Step 1: Select Doctor -->
+        <section class="bg-white/90 dark:bg-slate-900/80 border border-slate-200 dark:border-white/10 rounded-3xl p-6 shadow-sm">
+          <div class="flex items-center justify-between mb-4">
+            <h2 class="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+              <span class="w-6 h-6 rounded-full bg-indigo-600 text-white text-xs font-bold flex items-center justify-center">1</span>
+              Choose Specialist
+            </h2>
+            <span class="text-xs font-medium text-slate-500 dark:text-slate-400">4 doctors available today</span>
+          </div>
+
+          <div id="doctorGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
+        </section>
+
+        <!-- Step 2: Date, Time & Mode -->
+        <section class="bg-white/90 dark:bg-slate-900/80 border border-slate-200 dark:border-white/10 rounded-3xl p-6 shadow-sm space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <h2 class="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+              <span class="w-6 h-6 rounded-full bg-cyan-600 text-white text-xs font-bold flex items-center justify-center">2</span>
+              Select Date &amp; Time Slot
+            </h2>
+            <div class="inline-flex p-1 rounded-xl bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10">
+              <button type="button" onclick="setConsultMode('Video Consult')" id="modeVideo" class="px-3 py-1.5 rounded-lg text-xs font-bold transition-all bg-indigo-600 text-white">Video Consult</button>
+              <button type="button" onclick="setConsultMode('In-Clinic Visit')" id="modeClinic" class="px-3 py-1.5 rounded-lg text-xs font-bold transition-all text-slate-600 dark:text-slate-300">In-Clinic Visit</button>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2">Date</label>
+            <div id="dateRow" class="grid grid-cols-3 gap-2.5"></div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2">Available Slots</label>
+            <div id="slotGrid" class="grid grid-cols-3 sm:grid-cols-4 gap-2.5"></div>
+          </div>
+        </section>
+
+        <!-- Step 3: Patient Details -->
+        <section class="bg-white/90 dark:bg-slate-900/80 border border-slate-200 dark:border-white/10 rounded-3xl p-6 shadow-sm space-y-4">
+          <h2 class="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+            <span class="w-6 h-6 rounded-full bg-emerald-600 text-white text-xs font-bold flex items-center justify-center">3</span>
+            Patient Details
+          </h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1.5">Full Name</label>
+              <input id="patientName" type="text" value="Krishna Thakkar" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-sm text-slate-900 dark:text-white focus:border-indigo-500 outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1.5">Mobile Number</label>
+              <input id="patientPhone" type="tel" value="+91 98765 43210" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-sm text-slate-900 dark:text-white focus:border-indigo-500 outline-none" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1.5">Symptoms / Reason (Optional)</label>
+            <input id="patientNotes" type="text" placeholder="e.g., Routine checkup, mild fever since 2 days" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-sm text-slate-900 dark:text-white focus:border-indigo-500 outline-none" />
+          </div>
+        </section>
+      </div>
+
+      <!-- Right Column: Sticky Order Summary & Payment -->
+      <div class="lg:col-span-5 lg:sticky lg:top-24 space-y-5">
+        <div class="bg-white/95 dark:bg-slate-900/90 border border-slate-200 dark:border-white/10 rounded-3xl p-6 shadow-xl space-y-5">
+          <!-- Selected Doctor Mini Card -->
+          <div class="flex items-center gap-3.5 pb-4 border-b border-slate-200 dark:border-white/10">
+            <img id="summaryDocImg" src="" alt="" class="w-14 h-14 rounded-2xl object-cover object-top border border-slate-200 dark:border-white/10" />
+            <div class="flex-1 min-w-0">
+              <p id="summaryDocName" class="font-bold text-slate-900 dark:text-white truncate"></p>
+              <p id="summaryDocSpec" class="text-xs font-semibold text-indigo-600 dark:text-indigo-400"></p>
+              <p id="summarySlotInfo" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5"></p>
+            </div>
+          </div>
+
+          <!-- Fee Breakdown -->
+          <div class="space-y-2 text-sm">
+            <div class="flex justify-between text-slate-600 dark:text-slate-300">
+              <span>Consultation Fee</span>
+              <span id="summaryFee" class="font-semibold"></span>
+            </div>
+            <div class="flex justify-between text-slate-600 dark:text-slate-300">
+              <span>Booking &amp; Platform Fee</span>
+              <span class="font-semibold text-emerald-500">FREE</span>
+            </div>
+            <div class="flex justify-between pt-3 border-t border-slate-200 dark:border-white/10 text-base font-extrabold text-slate-900 dark:text-white">
+              <span>Total Payable</span>
+              <span id="summaryTotal" class="text-indigo-600 dark:text-indigo-400"></span>
+            </div>
+          </div>
+
+          <!-- Payment Method Switcher -->
+          <div>
+            <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2.5">Payment Method</label>
+            <div class="grid grid-cols-3 gap-2 mb-4">
+              <button type="button" onclick="setPayMethod('upi')" id="payTab-upi" class="py-2.5 px-2 rounded-xl text-xs font-bold border transition-all bg-indigo-600 text-white border-indigo-500">UPI</button>
+              <button type="button" onclick="setPayMethod('card')" id="payTab-card" class="py-2.5 px-2 rounded-xl text-xs font-bold border transition-all bg-slate-50 dark:bg-white/5 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-white/10">Card</button>
+              <button type="button" onclick="setPayMethod('netbanking')" id="payTab-netbanking" class="py-2.5 px-2 rounded-xl text-xs font-bold border transition-all bg-slate-50 dark:bg-white/5 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-white/10">NetBanking</button>
+            </div>
+
+            <!-- UPI Form -->
+            <div id="payForm-upi" class="space-y-3">
+              <div class="grid grid-cols-3 gap-2">
+                <button type="button" onclick="selectUpiApp('GPay')" class="upi-chip py-2 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-white/5 hover:border-indigo-500 text-xs font-semibold transition-all">GPay</button>
+                <button type="button" onclick="selectUpiApp('PhonePe')" class="upi-chip py-2 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-white/5 hover:border-indigo-500 text-xs font-semibold transition-all">PhonePe</button>
+                <button type="button" onclick="selectUpiApp('Paytm')" class="upi-chip py-2 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-white/5 hover:border-indigo-500 text-xs font-semibold transition-all">Paytm</button>
+              </div>
+              <input id="upiIdInput" type="text" value="krishna@okicici" placeholder="yourname@upi" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-sm text-slate-900 dark:text-white focus:border-indigo-500 outline-none" />
+            </div>
+
+            <!-- Card Form -->
+            <div id="payForm-card" class="space-y-3 hidden">
+              <input id="cardNumInput" type="text" value="4532 •••• •••• 8910" placeholder="Card Number" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-sm text-slate-900 dark:text-white focus:border-indigo-500 outline-none" />
+              <div class="grid grid-cols-2 gap-3">
+                <input type="text" value="08/29" placeholder="MM/YY" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-sm text-slate-900 dark:text-white focus:border-indigo-500 outline-none" />
+                <input type="password" value="123" placeholder="CVV" maxlength="4" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-sm text-slate-900 dark:text-white focus:border-indigo-500 outline-none" />
+              </div>
+            </div>
+
+            <!-- NetBanking Form -->
+            <div id="payForm-netbanking" class="space-y-3 hidden">
+              <select id="bankSelect" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-white/10 text-sm text-slate-900 dark:text-white focus:border-indigo-500 outline-none">
+                <option>HDFC Bank</option>
+                <option>ICICI Bank</option>
+                <option>State Bank of India</option>
+                <option>Axis Bank</option>
+                <option>Kotak Mahindra Bank</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Pay CTA -->
+          <button id="payBtn" onclick="processPayment()" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-500 hover:to-blue-500 text-white font-bold text-sm shadow-lg shadow-indigo-600/25 transition-all flex items-center justify-center gap-2 cursor-pointer">
+            <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+            </svg>
+            <span id="payBtnText">Pay ₹599 &amp; Confirm</span>
+          </button>
+
+          <p class="text-[11px] text-center text-slate-500 dark:text-slate-400">
+            Prototype Checkout • Instant confirmation &amp; downloadable invoice
+          </p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Confirmed Receipt View -->
+  <main id="receiptView" class="hidden max-w-2xl mx-auto px-4 py-12">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-white/10 rounded-3xl p-8 shadow-2xl space-y-6">
+      <div class="text-center space-y-2">
+        <div class="w-16 h-16 mx-auto rounded-full bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center">
+          <svg class="h-8 w-8 text-emerald-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+          </svg>
+        </div>
+        <h2 class="text-2xl font-extrabold text-slate-900 dark:text-white">Booking Confirmed!</h2>
+        <p class="text-sm text-slate-500 dark:text-slate-400">Your appointment and payment receipt are ready below.</p>
+      </div>
+
+      <div class="p-5 rounded-2xl bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 space-y-3 text-sm">
+        <div class="flex justify-between">
+          <span class="text-slate-500 dark:text-slate-400">Transaction ID</span>
+          <span id="recTxnId" class="font-mono font-bold text-slate-900 dark:text-white"></span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-slate-500 dark:text-slate-400">Token Number</span>
+          <span id="recToken" class="font-bold text-indigo-600 dark:text-indigo-400"></span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-slate-500 dark:text-slate-400">Doctor</span>
+          <span id="recDoctor" class="font-semibold text-slate-900 dark:text-white"></span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-slate-500 dark:text-slate-400">Patient</span>
+          <span id="recPatient" class="font-semibold text-slate-900 dark:text-white"></span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-slate-500 dark:text-slate-400">Schedule</span>
+          <span id="recSchedule" class="font-semibold text-slate-900 dark:text-white"></span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-slate-500 dark:text-slate-400">Payment Mode</span>
+          <span id="recMethod" class="font-semibold text-slate-900 dark:text-white"></span>
+        </div>
+        <div class="flex justify-between pt-3 border-t border-slate-200 dark:border-white/10 text-base font-extrabold">
+          <span>Amount Paid</span>
+          <span id="recAmount" class="text-emerald-500"></span>
+        </div>
+      </div>
+
+      <div class="no-print flex flex-col sm:flex-row gap-3">
+        <button onclick="window.print()" class="flex-1 py-3 rounded-xl bg-slate-100 dark:bg-white/10 hover:bg-slate-200 dark:hover:bg-white/15 font-bold text-sm transition-colors">
+          Print / Save Receipt
+        </button>
+        <button onclick="resetBooking()" class="flex-1 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-sm transition-colors">
+          Book Another Slot
+        </button>
+        <a href="/dashboard" class="flex-1 py-3 rounded-xl border border-slate-200 dark:border-white/15 text-center font-bold text-sm hover:bg-slate-50 dark:hover:bg-white/5 transition-colors">
+          Dashboard
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const doctors = [
+      { id: 'doc-1', name: 'Dr. Neha Sharma', specialty: 'Pediatrician', exp: '11 yrs exp', rating: '4.9', fee: 599, clinic: 'Apollo Cradle, Mumbai', img: '/doctors/dr_neha/01_profile.png', accent: 'bg-pink-500/15 text-pink-500' },
+      { id: 'doc-2', name: 'Dr. Rajesh Iyer', specialty: 'Cardiologist', exp: '16 yrs exp', rating: '4.9', fee: 799, clinic: 'Fortis Heart Care, Pune', img: '/doctors/dr_rajesh/01_profile.png', accent: 'bg-indigo-500/15 text-indigo-400' },
+      { id: 'doc-3', name: 'Dr. Amit Verma', specialty: 'General Physician', exp: '9 yrs exp', rating: '4.8', fee: 499, clinic: 'Max Health Clinic, Delhi', img: '/doctors/dr_amit/01_profile.png', accent: 'bg-emerald-500/15 text-emerald-400' },
+      { id: 'doc-4', name: 'Dr. Priya Patel', specialty: 'Dermatologist', exp: '8 yrs exp', rating: '4.8', fee: 649, clinic: 'SkinCare Studio, Ahmedabad', img: '/doctors/dr_priya/01_profile.png', accent: 'bg-amber-500/15 text-amber-400' },
+    ];
+
+    const dates = ['Today', 'Tomorrow', 'In 2 Days'];
+    const slots = ['09:30 AM', '10:30 AM', '11:30 AM', '02:00 PM', '04:30 PM', '06:00 PM', '07:30 PM', '08:30 PM'];
+
+    let selectedDoc = doctors[0];
+    let selectedDate = dates[0];
+    let selectedSlot = slots[1];
+    let consultMode = 'Video Consult';
+    let payMethod = 'upi';
+
+    function renderDoctors() {
+      const grid = document.getElementById('doctorGrid');
+      grid.innerHTML = doctors.map(d => {
+        const active = d.id === selectedDoc.id;
+        return `
+          <button type="button" onclick="selectDoctor('${d.id}')" class="text-left p-4 rounded-2xl border transition-all flex items-start gap-3.5 cursor-pointer ${
+            active
+              ? 'border-indigo-500 bg-indigo-500/10 ring-2 ring-indigo-500/30'
+              : 'border-slate-200 dark:border-white/10 bg-slate-50/70 dark:bg-white/5 hover:border-indigo-400/50'
+          }">
+            <img src="${d.img}" alt="${d.name}" class="w-12 h-12 rounded-xl object-cover object-top flex-shrink-0 border border-slate-200 dark:border-white/10" />
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-2">
+                <p class="font-bold text-sm text-slate-900 dark:text-white truncate">${d.name}</p>
+                <span class="text-xs font-extrabold text-indigo-600 dark:text-indigo-400">₹${d.fee}</span>
+              </div>
+              <span class="inline-block mt-1 px-2 py-0.5 rounded-md text-[11px] font-semibold ${d.accent}">${d.specialty}</span>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1 truncate">${d.exp} • ★ ${d.rating}</p>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderDates() {
+      document.getElementById('dateRow').innerHTML = dates.map(dt => {
+        const active = dt === selectedDate;
+        return `
+          <button type="button" onclick="selectDate('${dt}')" class="py-2.5 px-3 rounded-xl text-xs font-bold border transition-all cursor-pointer ${
+            active
+              ? 'bg-indigo-600 text-white border-indigo-500 shadow-sm'
+              : 'bg-slate-50 dark:bg-white/5 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-white/10 hover:border-indigo-400/50'
+          }">${dt}</button>
+        `;
+      }).join('');
+    }
+
+    function renderSlots() {
+      document.getElementById('slotGrid').innerHTML = slots.map(sl => {
+        const active = sl === selectedSlot;
+        return `
+          <button type="button" onclick="selectSlot('${sl}')" class="py-2 px-2 rounded-xl text-xs font-semibold border transition-all cursor-pointer ${
+            active
+              ? 'bg-cyan-600 text-white border-cyan-500 shadow-sm'
+              : 'bg-slate-50 dark:bg-white/5 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-white/10 hover:border-cyan-400/50'
+          }">${sl}</button>
+        `;
+      }).join('');
+    }
+
+    function updateSummary() {
+      document.getElementById('summaryDocImg').src = selectedDoc.img;
+      document.getElementById('summaryDocName').textContent = selectedDoc.name;
+      document.getElementById('summaryDocSpec').textContent = `${selectedDoc.specialty} • ${selectedDoc.clinic}`;
+      document.getElementById('summarySlotInfo').textContent = `${selectedDate}, ${selectedSlot} • ${consultMode}`;
+      document.getElementById('summaryFee').textContent = `₹${selectedDoc.fee}`;
+      document.getElementById('summaryTotal').textContent = `₹${selectedDoc.fee}`;
+      document.getElementById('payBtnText').textContent = `Pay ₹${selectedDoc.fee} & Confirm`;
+    }
+
+    function selectDoctor(id) {
+      selectedDoc = doctors.find(d => d.id === id) || doctors[0];
+      renderDoctors();
+      updateSummary();
+    }
+
+    function selectDate(dt) {
+      selectedDate = dt;
+      renderDates();
+      updateSummary();
+    }
+
+    function selectSlot(sl) {
+      selectedSlot = sl;
+      renderSlots();
+      updateSummary();
+    }
+
+    function setConsultMode(mode) {
+      consultMode = mode;
+      const v = document.getElementById('modeVideo');
+      const c = document.getElementById('modeClinic');
+      if (mode === 'Video Consult') {
+        v.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition-all bg-indigo-600 text-white';
+        c.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition-all text-slate-600 dark:text-slate-300';
+      } else {
+        c.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition-all bg-indigo-600 text-white';
+        v.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition-all text-slate-600 dark:text-slate-300';
+      }
+      updateSummary();
+    }
+
+    function setPayMethod(method) {
+      payMethod = method;
+      ['upi', 'card', 'netbanking'].forEach(m => {
+        const tab = document.getElementById(`payTab-${m}`);
+        const form = document.getElementById(`payForm-${m}`);
+        if (m === method) {
+          tab.className = 'py-2.5 px-2 rounded-xl text-xs font-bold border transition-all bg-indigo-600 text-white border-indigo-500';
+          form.classList.remove('hidden');
+        } else {
+          tab.className = 'py-2.5 px-2 rounded-xl text-xs font-bold border transition-all bg-slate-50 dark:bg-white/5 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-white/10';
+          form.classList.add('hidden');
+        }
+      });
+    }
+
+    function selectUpiApp(app) {
+      document.getElementById('upiIdInput').value = `krishna@${app.toLowerCase()}`;
+    }
+
+    function processPayment() {
+      const name = document.getElementById('patientName').value.trim() || 'Patient';
+      const btn = document.getElementById('payBtn');
+      const btnText = document.getElementById('payBtnText');
+      btn.disabled = true;
+      btnText.textContent = 'Processing Payment...';
+
+      setTimeout(() => {
+        document.getElementById('recTxnId').textContent = 'TXN-' + Math.floor(100000 + Math.random() * 900000);
+        document.getElementById('recToken').textContent = '#' + Math.floor(10 + Math.random() * 89);
+        document.getElementById('recDoctor').textContent = `${selectedDoc.name} (${selectedDoc.specialty})`;
+        document.getElementById('recPatient').textContent = name;
+        document.getElementById('recSchedule').textContent = `${selectedDate}, ${selectedSlot} (${consultMode})`;
+        document.getElementById('recMethod').textContent = payMethod.toUpperCase();
+        document.getElementById('recAmount').textContent = `₹${selectedDoc.fee}`;
+
+        document.getElementById('bookingView').classList.add('hidden');
+        document.getElementById('receiptView').classList.remove('hidden');
+        btn.disabled = false;
+        updateSummary();
+      }, 700);
+    }
+
+    function resetBooking() {
+      document.getElementById('receiptView').classList.add('hidden');
+      document.getElementById('bookingView').classList.remove('hidden');
+    }
+
+    function toggleTheme() {
+      document.documentElement.classList.toggle('dark');
+    }
+
+    // Initialize
+    renderDoctors();
+    renderDates();
+    renderSlots();
+    updateSummary();
+  </script>
+</body>
+</html>
