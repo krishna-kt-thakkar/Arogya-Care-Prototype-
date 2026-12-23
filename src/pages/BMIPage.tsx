@@ -709,85 +709,71 @@ const BMIPage: React.FC = () => {
               )}
             </div>
 
-            <div className="space-y-6">
-              {vitalStats.map((stat, index) => {
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {vitalStats.map((stat) => {
                 const status = getVitalStatus(stat);
                 return (
-                  <motion.div
+                  <div
                     key={stat.id}
-                    className={`p-6 rounded-2xl ${stat.bgColor} dark:bg-opacity-20 border border-card-custom`}
-                    initial={{ opacity: 0, x: -20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ duration: 0.3, delay: index * 0.1 }}
+                    className="p-5 rounded-2xl bg-white/5 border border-card-custom flex flex-col justify-between gap-3"
                   >
-                    <div className="flex items-center justify-between mb-4">
-                      <div className="flex items-center">
-                        <div className={`p-3 rounded-full bg-card-surface shadow-sm mr-4`}>
-                          <motion.div
-                            animate={stat.id === 'heartRate' ? { scale: [1, 1.1, 1] } : {}}
-                            transition={{ duration: 1, repeat: Infinity, ease: "easeInOut" }}
-                          >
-                            <stat.icon className={`h-6 w-6 ${stat.color}`} />
-                          </motion.div>
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="flex items-center gap-3">
+                        <div className={`p-2.5 rounded-xl bg-card-surface border border-card-custom`}>
+                          <stat.icon className={`h-5 w-5 ${stat.color}`} />
                         </div>
                         <div>
-                          <h3 className="font-semibold text-primary-custom text-lg">{stat.label}</h3>
-                          <div className="flex items-center text-sm text-secondary-custom mt-1">
+                          <h3 className="font-semibold text-primary-custom text-sm">{stat.label}</h3>
+                          <div className="flex items-center text-[11px] text-secondary-custom mt-0.5">
                             <Clock className="h-3 w-3 mr-1" />
-                            <span>Updated {formatLastUpdated(stat.lastUpdated)}</span>
+                            <span>{formatLastUpdated(stat.lastUpdated)}</span>
                           </div>
                         </div>
                       </div>
-                    </div>
-
-                    <div className="flex items-center justify-between">
-                      {isEditing ? (
-                        <div className="flex-1">
-                          <label className="block text-sm font-medium text-secondary-custom mb-2">
-                            Enter new value:
-                          </label>
-                          {renderInput(stat)}
-                        </div>
-                      ) : (
-                        <div className="flex items-center">
-                          <span className={`text-3xl font-bold ${stat.color} mr-2`}>
-                            {stat.value}
-                          </span>
-                          <span className="text-lg text-secondary-custom">{stat.unit}</span>
-                        </div>
-                      )}
-                      
                       {!isEditing && (
-                        <motion.div 
-                          className={`flex items-center px-3 py-2 rounded-full ${status.bgColor} dark:bg-opacity-30`}
-                          initial={{ scale: 0 }}
-                          animate={{ scale: 1 }}
-                          transition={{ duration: 0.3, delay: 0.2 }}
-                        >
-                          <div className={`w-3 h-3 rounded-full mr-2 ${
+                        <div className={`flex items-center px-2.5 py-1 rounded-full ${status.bgColor} dark:bg-opacity-25 flex-shrink-0`}>
+                          <div className={`w-2 h-2 rounded-full mr-1.5 ${
                             status.status === 'Normal' ? 'bg-green-500' :
                             status.status === 'Low' ? 'bg-blue-500' :
                             status.status === 'High' || status.status === 'Fever' ? 'bg-red-500' :
                             status.status === 'Underweight' ? 'bg-blue-500' :
                             status.status === 'Overweight' ? 'bg-yellow-500' :
                             'bg-red-500'
-                          }`}></div>
-                          <span className={`text-sm font-semibold ${status.color}`}>
+                          }`} />
+                          <span className={`text-xs font-semibold ${status.color}`}>
                             {status.status}
                           </span>
-                        </motion.div>
+                        </div>
                       )}
                     </div>
-                    
+
+                    <div>
+                      {isEditing ? (
+                        <div>
+                          <label className="block text-xs font-medium text-secondary-custom mb-1.5">
+                            Enter new value:
+                          </label>
+                          {renderInput(stat)}
+                        </div>
+                      ) : (
+                        <div className="flex items-baseline gap-1.5">
+                          <span className={`text-2xl font-extrabold ${stat.color}`}>
+                            {stat.value}
+                          </span>
+                          <span className="text-sm text-secondary-custom">{stat.unit}</span>
+                        </div>
+                      )}
+                    </div>
+
                     {!isEditing && (
-                      <div className="mt-3 p-3 bg-card-surface rounded-xl">
-                        <p className="text-sm font-semibold text-secondary-custom flex items-center gap-2">
-                          <Lightbulb className="h-4 w-4 text-amber-500 flex-shrink-0 animate-pulse" />
+                      <div className="p-2.5 bg-card-surface border border-card-custom rounded-xl">
+                        <p className="text-xs font-medium text-secondary-custom flex items-center gap-1.5">
+                          <Lightbulb className="h-3.5 w-3.5 text-amber-500 flex-shrink-0" />
                           <span>{status.message}</span>
                         </p>
                       </div>
                     )}
-                  </motion.div>
+                  </div>
                 );
               })}
             </div>

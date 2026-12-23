@@ -560,7 +560,7 @@ const EmergencyContactsPage: React.FC = () => {
 
                 {/* Contact Info */}
                 <div className="text-center mb-6">
-                  <div className={`w-14 h-14 mx-auto mb-3 rounded-full flex items-center justify-center text-white text-xl font-bold shadow-md ${contact.avatar?.startsWith('bg-') ? contact.avatar : 'bg-red-500'}`}>
+                  <div className={`w-14 h-14 mx-auto mb-3 rounded-full flex items-center justify-center text-white text-xl font-bold shadow-md ${contact.avatar?.startsWith('bg-') ? contact.avatar.replace('bg-', '') : 'red-500'}`}>
                     {contact.name ? contact.name.charAt(0).toUpperCase() : '?'}
                   </div>
                   <h3 className="text-xl font-bold text-primary-custom mb-1">

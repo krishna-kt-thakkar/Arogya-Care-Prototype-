@@ -163,11 +163,12 @@ const HabitTrackerPage: React.FC = () => {
   useEffect(() => {
     const savedHabits = localStorage.getItem('habit_tracker_habits');
     if (savedHabits) {
-      const habitData: HabitData = JSON.parse(savedHabits);
-      setHabits(habitData.habits || []);
-    } else {
-      // Show suggestions for first-time users
-      setShowSuggestions(true);
+      try {
+        const habitData: HabitData = JSON.parse(savedHabits);
+        setHabits(habitData.habits || []);
+      } catch {
+        setHabits([]);
+      }
     }
   }, []);
 
@@ -422,7 +423,7 @@ const HabitTrackerPage: React.FC = () => {
                       {(() => {
                         const IconComp = getCategoryIcon(suggestion.category);
                         return (
-                          <div className={`w-10 h-10 rounded-xl flex items-center justify-center text-white flex-shrink-0 shadow-sm ${suggestion.emoji?.startsWith('bg-') ? suggestion.emoji : 'bg-purple-500'}`}>
+                          <div className={`w-10 h-10 rounded-xl flex items-center justify-center text-white flex-shrink-0 shadow-sm ${suggestion.emoji?.startsWith('bg-') ? suggestion.emoji.replace('bg-', '') : 'purple-500'}`}>
                             <IconComp className="h-5 w-5" />
                           </div>
                         );
@@ -509,7 +510,7 @@ const HabitTrackerPage: React.FC = () => {
               Color Theme
             </label>
             <div className="flex space-x-2">
-              {['bg-red-500', 'bg-blue-500', 'bg-green-500', 'bg-yellow-500', 'bg-purple-500', 'bg-pink-500', 'bg-indigo-500', 'bg-teal-500'].map(colorClass => (
+              {['red-500', 'blue-500', 'green-500', 'yellow-500', 'purple-500', 'pink-500', 'indigo-500', 'teal-500'].map(colorClass => (
                 <button
                   key={colorClass}
                   type="button"
@@ -653,25 +654,53 @@ const HabitTrackerPage: React.FC = () => {
         {/* Habits List */}
         <div className="space-y-4">
           {todayHabits.length === 0 ? (
-            <motion.div
-              className="bg-card-surface rounded-3xl p-8 shadow-lg border border-card-custom text-center"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-            >
-              <Target className="h-12 w-12 text-secondary-custom mx-auto mb-4" />
-              <h3 className="text-lg font-semibold text-primary-custom mb-2">
-                No habits for today
-              </h3>
-              <p className="text-secondary-custom mb-6">
-                Start building powerful habits to transform your life
-              </p>
-              <button
-                onClick={() => setShowSuggestions(true)}
-                className="bg-gradient-to-r from-purple-500 to-pink-500 text-white px-6 py-3 rounded-xl font-semibold shadow-lg hover:shadow-xl transition-all"
-              >
-                Get Habit Suggestions
-              </button>
-            </motion.div>
+            <div className="bg-card-surface rounded-3xl p-8 shadow-lg border border-card-custom text-center space-y-6">
+              <div>
+                <div className="w-14 h-14 mx-auto mb-3 rounded-2xl bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center shadow-md">
+                  <Target className="h-7 w-7 text-white" />
+                </div>
+                <h3 className="text-xl font-bold text-primary-custom mb-1">
+                  Start Your Daily Habit Routine
+                </h3>
+                <p className="text-sm text-secondary-custom max-w-md mx-auto">
+                  Pick a focus goal below for curated suggestions, or create a custom habit.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-2xl mx-auto">
+                {goalCategories.slice(0, 4).map((goal) => (
+                  <button
+                    key={goal.id}
+                    onClick={() => {
+                      setSelectedGoal(goal.id);
+                      setShowSuggestions(true);
+                    }}
+                    className="p-3.5 rounded-2xl bg-white/5 border border-card-custom hover:border-purple-400/50 transition-all text-left flex flex-col gap-2"
+                  >
+                    <goal.icon className={`h-5 w-5 ${goal.color}`} />
+                    <span className="text-xs font-bold text-primary-custom">{goal.label}</span>
+                  </button>
+                ))}
+              </div>
+
+              <div className="flex flex-wrap justify-center gap-3">
+                <button
+                  onClick={() => setShowAddForm(true)}
+                  className="bg-gradient-to-r from-purple-500 to-pink-500 text-white px-6 py-2.5 rounded-xl text-sm font-semibold shadow-md hover:opacity-95 transition-all inline-flex items-center gap-2"
+                >
+                  <Plus className="h-4 w-4" /> Create Custom Habit
+                </button>
+                <button
+                  onClick={() => {
+                    setSelectedGoal('');
+                    setShowSuggestions(true);
+                  }}
+                  className="px-6 py-2.5 rounded-xl bg-white/5 border border-card-custom text-sm font-semibold text-primary-custom hover:bg-white/10 transition-all"
+                >
+                  Browse All Suggestions
+                </button>
+              </div>
+            </div>
           ) : (
             todayHabits.map((habit, index) => {
               const isCompleted = habit.completedDates.includes(selectedDate);
@@ -892,7 +921,7 @@ const HabitTrackerPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-purple-50 via-white to-pink-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900 transition-colors duration-300">
+    <div className="min-h-screen bg-brand-bg text-primary-custom transition-colors duration-300">
       <Header />
       
       <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">

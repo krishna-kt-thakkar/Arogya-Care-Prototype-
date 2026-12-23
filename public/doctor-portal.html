@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AarogyaCare — Direct Doctor Booking &amp; Checkout</title>
+  <title>AarogyaCare — Direct Doctor Booking & Checkout</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -39,6 +39,31 @@
 </head>
 <body class="min-h-screen text-slate-900 dark:text-slate-100 antialiased transition-colors duration-300">
 
+  <!-- Prototype Warning Modal on Open -->
+  <div id="prototypeWarningModal" class="no-print fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-md bg-white dark:bg-slate-900 border border-amber-500/40 rounded-3xl p-6 sm:p-7 shadow-2xl space-y-4">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center flex-shrink-0">
+          <svg class="h-6 w-6 text-amber-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+          </svg>
+        </div>
+        <div>
+          <h2 class="text-lg font-extrabold text-slate-900 dark:text-white">Prototype Checkout Notice</h2>
+          <p class="text-xs font-semibold text-amber-500">Simulated Payment Gateway</p>
+        </div>
+      </div>
+      <div class="p-3.5 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-xs text-slate-600 dark:text-slate-300 leading-relaxed space-y-1.5">
+        <p>This Direct Checkout is a <strong>prototype demonstration</strong>. No real money is deducted and no real bank/UPI transaction occurs.</p>
+        <p>Please enter your own patient and demo payment details on the next screen to test the booking & receipt flow.</p>
+      </div>
+      <div class="flex gap-3 pt-1">
+        <a href="/dashboard" class="flex-1 py-2.5 rounded-xl border border-slate-200 dark:border-white/15 text-center text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/5 transition-colors">Back</a>
+        <button type="button" onclick="dismissPrototypeWarning()" class="flex-1 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold shadow-md transition-colors cursor-pointer">I Understand, Continue</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Header -->
   <header class="no-print sticky top-0 z-40 border-b border-slate-200 dark:border-white/10 bg-white/85 dark:bg-slate-900/85 backdrop-blur-xl">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
@@ -60,25 +85,13 @@
           </div>
         </div>
       </div>
-
-      <div class="flex items-center gap-3">
-        <span class="hidden md:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-600 dark:text-emerald-400 text-xs font-semibold">
-          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-          Instant Slot Confirmation
-        </span>
-        <button onclick="toggleTheme()" class="p-2.5 rounded-xl bg-slate-100 dark:bg-white/5 hover:bg-slate-200 dark:hover:bg-white/10 border border-slate-200 dark:border-white/10 text-slate-600 dark:text-slate-300 transition-colors" title="Toggle Theme">
-          <svg id="themeIcon" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
-          </svg>
-        </button>
-      </div>
     </div>
   </header>
 
   <!-- Main Checkout View -->
   <main id="bookingView" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
     <div class="mb-7">
-      <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">Book Specialist &amp; Direct Checkout</h1>
+      <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">Book Specialist & Direct Checkout</h1>
       <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">Select a verified doctor, pick your time slot, and complete payment in seconds.</p>
     </div>
 
@@ -104,7 +117,7 @@
           <div class="flex flex-wrap items-center justify-between gap-3">
             <h2 class="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
               <span class="w-6 h-6 rounded-full bg-cyan-600 text-white text-xs font-bold flex items-center justify-center">2</span>
-              Select Date &amp; Time Slot
+              Select Date & Time Slot
             </h2>
             <div class="inline-flex p-1 rounded-xl bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10">
               <button type="button" onclick="setConsultMode('Video Consult')" id="modeVideo" class="px-3 py-1.5 rounded-lg text-xs font-bold transition-all bg-indigo-600 text-white">Video Consult</button>
@@ -131,12 +144,14 @@
           </h2>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1.5">Full Name</label>
-              <input id="patientName" type="text" value="Krishna Thakkar" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-sm text-slate-900 dark:text-white focus:border-indigo-500 outline-none" />
+              <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1.5">Full Name *</label>
+              <input id="patientName" type="text" value="Demo User" placeholder="Enter your full name" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-sm text-slate-900 dark:text-white focus:border-indigo-500 outline-none" required />
+              <p class="text-[10px] text-slate-500 dark:text-slate-400 mt-1">Prototype mode: Enter any name</p>
             </div>
             <div>
-              <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1.5">Mobile Number</label>
-              <input id="patientPhone" type="tel" value="+91 98765 43210" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-sm text-slate-900 dark:text-white focus:border-indigo-500 outline-none" />
+              <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1.5">Mobile Number *</label>
+              <input id="patientPhone" type="tel" value="9876543210" placeholder="Enter 10-digit mobile number" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-sm text-slate-900 dark:text-white focus:border-indigo-500 outline-none" required />
+              <p class="text-[10px] text-slate-500 dark:text-slate-400 mt-1">Prototype mode: Enter any 10-digit number</p>
             </div>
           </div>
           <div>
@@ -166,7 +181,7 @@
               <span id="summaryFee" class="font-semibold"></span>
             </div>
             <div class="flex justify-between text-slate-600 dark:text-slate-300">
-              <span>Booking &amp; Platform Fee</span>
+              <span>Booking & Platform Fee</span>
               <span class="font-semibold text-emerald-500">FREE</span>
             </div>
             <div class="flex justify-between pt-3 border-t border-slate-200 dark:border-white/10 text-base font-extrabold text-slate-900 dark:text-white">
@@ -191,21 +206,24 @@
                 <button type="button" onclick="selectUpiApp('PhonePe')" class="upi-chip py-2 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-white/5 hover:border-indigo-500 text-xs font-semibold transition-all">PhonePe</button>
                 <button type="button" onclick="selectUpiApp('Paytm')" class="upi-chip py-2 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-white/5 hover:border-indigo-500 text-xs font-semibold transition-all">Paytm</button>
               </div>
-              <input id="upiIdInput" type="text" value="krishna@okicici" placeholder="yourname@upi" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-sm text-slate-900 dark:text-white focus:border-indigo-500 outline-none" />
+              <input id="upiIdInput" type="text" value="demouser@okicici" placeholder="Enter your UPI ID (e.g. demo@okicici)" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-sm text-slate-900 dark:text-white focus:border-indigo-500 outline-none" />
+              <p class="text-[10px] text-slate-500 dark:text-slate-400">Prototype mode: Use any UPI ID - transaction is not real</p>
             </div>
 
             <!-- Card Form -->
             <div id="payForm-card" class="space-y-3 hidden">
-              <input id="cardNumInput" type="text" value="4532 •••• •••• 8910" placeholder="Card Number" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-sm text-slate-900 dark:text-white focus:border-indigo-500 outline-none" />
+              <input id="cardNumInput" type="text" value="4242 4242 4242 4242" placeholder="Enter 16-digit card number" maxlength="19" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-sm text-slate-900 dark:text-white focus:border-indigo-500 outline-none" />
               <div class="grid grid-cols-2 gap-3">
-                <input type="text" value="08/29" placeholder="MM/YY" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-sm text-slate-900 dark:text-white focus:border-indigo-500 outline-none" />
-                <input type="password" value="123" placeholder="CVV" maxlength="4" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-sm text-slate-900 dark:text-white focus:border-indigo-500 outline-none" />
+                <input id="cardExpInput" type="text" value="12/34" placeholder="MM/YY" maxlength="5" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-sm text-slate-900 dark:text-white focus:border-indigo-500 outline-none" />
+                <input id="cardCvvInput" type="password" value="123" placeholder="CVV" maxlength="4" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-sm text-slate-900 dark:text-white focus:border-indigo-500 outline-none" />
               </div>
+              <p class="text-[10px] text-slate-500 dark:text-slate-400">Prototype mode: Card details are placeholder only - no real transaction</p>
             </div>
 
             <!-- NetBanking Form -->
             <div id="payForm-netbanking" class="space-y-3 hidden">
               <select id="bankSelect" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-white/10 text-sm text-slate-900 dark:text-white focus:border-indigo-500 outline-none">
+                <option value="">-- Select Your Bank --</option>
                 <option>HDFC Bank</option>
                 <option>ICICI Bank</option>
                 <option>State Bank of India</option>
@@ -215,16 +233,18 @@
             </div>
           </div>
 
+          <div id="checkoutError" class="hidden p-3 rounded-xl bg-red-500/10 border border-red-500/25 text-xs font-semibold text-red-500"></div>
+
           <!-- Pay CTA -->
           <button id="payBtn" onclick="processPayment()" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-500 hover:to-blue-500 text-white font-bold text-sm shadow-lg shadow-indigo-600/25 transition-all flex items-center justify-center gap-2 cursor-pointer">
             <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
               <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
             </svg>
-            <span id="payBtnText">Pay ₹599 &amp; Confirm</span>
+            <span id="payBtnText">Pay ₹599 & Confirm</span>
           </button>
 
           <p class="text-[11px] text-center text-slate-500 dark:text-slate-400">
-            Prototype Checkout • Instant confirmation &amp; downloadable invoice
+            Prototype Checkout • Instant confirmation & downloadable invoice
           </p>
         </div>
       </div>
@@ -413,12 +433,49 @@
       });
     }
 
+    function dismissPrototypeWarning() {
+      document.getElementById('prototypeWarningModal').classList.add('hidden');
+    }
+
     function selectUpiApp(app) {
-      document.getElementById('upiIdInput').value = `krishna@${app.toLowerCase()}`;
+      const input = document.getElementById('upiIdInput');
+      const current = input.value.trim();
+      const prefix = current.includes('@') ? current.split('@')[0] : current;
+      const suffixMap = { GPay: 'okaxis', PhonePe: 'ybl', Paytm: 'paytm' };
+      input.value = prefix ? `${prefix}@${suffixMap[app] || 'upi'}` : '';
+      input.placeholder = `Enter your ${app} UPI ID (e.g. name@${suffixMap[app] || 'upi'})`;
+      input.focus();
+    }
+
+    function showCheckoutError(msg) {
+      const err = document.getElementById('checkoutError');
+      err.textContent = msg;
+      err.classList.remove('hidden');
     }
 
     function processPayment() {
-      const name = document.getElementById('patientName').value.trim() || 'Patient';
+      document.getElementById('checkoutError').classList.add('hidden');
+      const name = document.getElementById('patientName').value.trim();
+      const phone = document.getElementById('patientPhone').value.trim();
+
+      if (!name) { showCheckoutError('Please enter patient full name.'); return; }
+      if (!phone || phone.length < 8) { showCheckoutError('Please enter a valid mobile number.'); return; }
+
+      if (payMethod === 'upi') {
+        const upi = document.getElementById('upiIdInput').value.trim();
+        if (!upi || !upi.includes('@')) { showCheckoutError('Please enter a valid UPI ID (e.g. name@okicini).'); return; }
+      } else if (payMethod === 'card') {
+        const cardNum = document.getElementById('cardNumInput').value.trim();
+        const cardExp = document.getElementById('cardExpInput').value.trim();
+        const cardCvv = document.getElementById('cardCvvInput').value.trim();
+        if (!cardNum || cardNum.replace(/\s+/g, '').length < 12) { showCheckoutError('Please enter a valid card number.'); return; }
+        if (!cardExp) { showCheckoutError('Please enter card expiry (MM/YY).'); return; }
+        if (!cardCvv || cardCvv.length < 3) { showCheckoutError('Please enter a valid CVV.'); return; }
+      } else if (payMethod === 'netbanking') {
+        const bank = document.getElementById('bankSelect').value;
+        if (!bank) { showCheckoutError('Please select your bank.'); return; }
+      }
+
       const btn = document.getElementById('payBtn');
       const btnText = document.getElementById('payBtnText');
       btn.disabled = true;
@@ -428,7 +485,7 @@
         document.getElementById('recTxnId').textContent = 'TXN-' + Math.floor(100000 + Math.random() * 900000);
         document.getElementById('recToken').textContent = '#' + Math.floor(10 + Math.random() * 89);
         document.getElementById('recDoctor').textContent = `${selectedDoc.name} (${selectedDoc.specialty})`;
-        document.getElementById('recPatient').textContent = name;
+        document.getElementById('recPatient').textContent = `${name} (${phone})`;
         document.getElementById('recSchedule').textContent = `${selectedDate}, ${selectedSlot} (${consultMode})`;
         document.getElementById('recMethod').textContent = payMethod.toUpperCase();
         document.getElementById('recAmount').textContent = `₹${selectedDoc.fee}`;

@@ -1041,7 +1041,7 @@ const WorkoutPage: React.FC = () => {
                 type="text"
                 value={calorieInput}
                 onChange={(e) => setCalorieInput(e.target.value)}
-                className="flex-1 px-4 py-3 border border-card-custom dark:text-white rounded-xl focus:ring-2 focus:ring-brand-from focus:border-transparent"
+                className="flex-1 px-4 py-3 border border-card-custom bg-card-surface text-primary-custom rounded-xl focus:ring-2 focus:ring-brand-from focus:border-transparent"
                 placeholder="e.g., rice, chicken, apple..."
               />
             </div>
@@ -1395,7 +1395,7 @@ const WorkoutPage: React.FC = () => {
 
   if (showCalorieCalendar) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-orange-50 via-white to-red-50">
+      <div className="min-h-screen bg-brand-bg text-primary-custom transition-colors duration-300">
         <Header />
         <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
           <motion.div
@@ -1422,7 +1422,7 @@ const WorkoutPage: React.FC = () => {
 
   if (showCalorieEstimator) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-orange-50 via-white to-red-50">
+      <div className="min-h-screen bg-brand-bg text-primary-custom transition-colors duration-300">
         <Header />
         <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
           <motion.div
@@ -1449,7 +1449,7 @@ const WorkoutPage: React.FC = () => {
 
   if (showResults) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-orange-50 via-white to-red-50">
+      <div className="min-h-screen bg-brand-bg text-primary-custom transition-colors duration-300">
         <Header />
         <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
           <motion.div
@@ -1493,7 +1493,7 @@ const WorkoutPage: React.FC = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-orange-50 via-white to-red-50">
+    <div className="min-h-screen bg-brand-bg text-primary-custom transition-colors duration-300">
       <Header />
       <main className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Header */}
